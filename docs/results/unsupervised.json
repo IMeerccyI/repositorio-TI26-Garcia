@@ -1,0 +1,140 @@
+{
+  "K": 4,
+  "covariance_type": "full",
+  "reg_covar": 0.05,
+  "seleccion_full": [
+    {
+      "k": 1,
+      "bic": 495082.3826,
+      "aic": 494791.6101,
+      "silhouette": NaN,
+      "min_cluster": 29965
+    },
+    {
+      "k": 2,
+      "bic": 388516.0424,
+      "aic": 387926.1896,
+      "silhouette": 0.3472,
+      "min_cluster": 10867
+    },
+    {
+      "k": 3,
+      "bic": 356879.1908,
+      "aic": 355990.2577,
+      "silhouette": 0.3369,
+      "min_cluster": 1680
+    },
+    {
+      "k": 4,
+      "bic": 346844.1319,
+      "aic": 345656.1186,
+      "silhouette": 0.257,
+      "min_cluster": 1527
+    },
+    {
+      "k": 5,
+      "bic": 336676.9892,
+      "aic": 335189.8956,
+      "silhouette": 0.2305,
+      "min_cluster": 313
+    },
+    {
+      "k": 6,
+      "bic": 331593.7462,
+      "aic": 329807.5724,
+      "silhouette": 0.2089,
+      "min_cluster": 310
+    },
+    {
+      "k": 7,
+      "bic": 325054.0216,
+      "aic": 322968.7675,
+      "silhouette": 0.1653,
+      "min_cluster": 291
+    },
+    {
+      "k": 8,
+      "bic": 324108.5994,
+      "aic": 321724.265,
+      "silhouette": 0.1463,
+      "min_cluster": 264
+    },
+    {
+      "k": 9,
+      "bic": 321293.9892,
+      "aic": 318610.5745,
+      "silhouette": 0.151,
+      "min_cluster": 215
+    },
+    {
+      "k": 10,
+      "bic": 318827.5537,
+      "aic": 315845.0588,
+      "silhouette": 0.1442,
+      "min_cluster": 215
+    }
+  ],
+  "bic_por_cov_k4": {
+    "full": 346844.1,
+    "diag": 419207.1,
+    "tied": 430265.0,
+    "spherical": 492503.6
+  },
+  "silhouette_k4": 0.2569879522382444,
+  "ari_semillas": [
+    0.9995314276721672,
+    0.999912476987063,
+    0.9986040622973185,
+    0.9989193786926662,
+    0.9975517836053385
+  ],
+  "perfiles": {
+    "Inactivos": {
+      "cluster": 0,
+      "clientes": 1527,
+      "pct": 5.095945269481062,
+      "limite_mediano": 200000.0,
+      "utilizacion": 0.008413695708150443,
+      "ratio_pago": 0.9867672742053426,
+      "meses_atraso": 0.650294695481336,
+      "tasa_default": 0.3189259986902423
+    },
+    "Totaleros (pagan todo)": {
+      "cluster": 1,
+      "clientes": 9798,
+      "pct": 32.69814783914567,
+      "limite_mediano": 200000.0,
+      "utilizacion": 0.04425286072719123,
+      "ratio_pago": 0.8803017609803855,
+      "meses_atraso": 0.3490508266993264,
+      "tasa_default": 0.15370483772198407
+    },
+    "Revolventes (pago mínimo)": {
+      "cluster": 2,
+      "clientes": 15454,
+      "pct": 51.5735024194894,
+      "limite_mediano": 100000.0,
+      "utilizacion": 0.5634976810946032,
+      "ratio_pago": 0.10121141556120063,
+      "meses_atraso": 0.39135498899961174,
+      "tasa_default": 0.1739355506664941
+    },
+    "Morosos endeudados": {
+      "cluster": 3,
+      "clientes": 3186,
+      "pct": 10.632404471883865,
+      "limite_mediano": 50000.0,
+      "utilizacion": 0.6382572675348243,
+      "ratio_pago": 0.058699624707542704,
+      "meses_atraso": 4.5630885122410545,
+      "tasa_default": 0.6117388575015693
+    }
+  },
+  "pct_asignacion_clara_090": 0.8668780243617554,
+  "pct_ambiguos_070": 0.047388620056732854,
+  "entropia_media": 0.10261246085312908,
+  "pca_var_visual": [
+    0.4535,
+    0.2146
+  ]
+}
