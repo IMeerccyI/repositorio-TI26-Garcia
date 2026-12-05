@@ -50,10 +50,23 @@ def save_fig(fig, name: str):
     fig.savefig(FIGURES / f"{name}.png")
 
 
+def _clean(obj):
+    """Convierte NaN/inf en None y tipos numpy en nativos para que el JSON sea estándar."""
+    if isinstance(obj, dict):
+        return {str(k): _clean(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_clean(v) for v in obj]
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, (float, np.floating)):
+        return None if not np.isfinite(obj) else float(obj)
+    return obj
+
+
 def save_results(name: str, data: dict):
     RESULTS.mkdir(parents=True, exist_ok=True)
     with open(RESULTS / f"{name}.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False, default=float)
+        json.dump(_clean(data), f, indent=2, ensure_ascii=False, default=float, allow_nan=False)
 
 
 def load_results(name: str) -> dict:

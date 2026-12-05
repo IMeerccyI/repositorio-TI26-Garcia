@@ -7,7 +7,7 @@
       "k": 1,
       "bic": 495082.3826,
       "aic": 494791.6101,
-      "silhouette": NaN,
+      "silhouette": null,
       "min_cluster": 29965
     },
     {

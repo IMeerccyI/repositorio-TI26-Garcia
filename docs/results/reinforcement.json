@@ -48,7 +48,7 @@
       "pct_rechazar": 1.0,
       "pct_revisar": 0.0,
       "tasa_aprobacion_final": 0.0,
-      "tasa_incumplimiento_aprobados": NaN,
+      "tasa_incumplimiento_aprobados": null,
       "malos_detectados": 1.0,
       "buenos_rechazados": 1.0
     },
