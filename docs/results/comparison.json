@@ -1,0 +1,53 @@
+{
+  "kappa_arbol_dqn": 0.5342055843429261,
+  "auc_arbol": 0.7578944748936809,
+  "auc_puntaje_dqn": 0.6799037625302136,
+  "perfil_vs_modelos": {
+    "Totaleros (pagan todo)": {
+      "clientes": 1988,
+      "default_real": 0.1434,
+      "proba_media_arbol": 0.1584,
+      "dqn_aprueba": 0.4512,
+      "dqn_rechaza": 0.1263,
+      "dqn_revisa": 0.4225
+    },
+    "Revolventes (pago mínimo)": {
+      "clientes": 3057,
+      "default_real": 0.1773,
+      "proba_media_arbol": 0.1729,
+      "dqn_aprueba": 0.4573,
+      "dqn_rechaza": 0.2493,
+      "dqn_revisa": 0.2934
+    },
+    "Inactivos": {
+      "clientes": 306,
+      "default_real": 0.3268,
+      "proba_media_arbol": 0.3035,
+      "dqn_aprueba": 0.3007,
+      "dqn_rechaza": 0.2876,
+      "dqn_revisa": 0.4118
+    },
+    "Morosos endeudados": {
+      "clientes": 642,
+      "default_real": 0.6215,
+      "proba_media_arbol": 0.5998,
+      "dqn_aprueba": 0.0841,
+      "dqn_rechaza": 0.6869,
+      "dqn_revisa": 0.229
+    }
+  },
+  "acuerdo_arbol_dqn": {
+    "Aprobar": {
+      "Aprobar": 1761,
+      "Rechazar": 680
+    },
+    "Rechazar": {
+      "Aprobar": 246,
+      "Rechazar": 1296
+    },
+    "Revisar": {
+      "Aprobar": 1159,
+      "Rechazar": 851
+    }
+  }
+}
