@@ -1,0 +1,62 @@
+{
+  "registros_iniciales": 30000,
+  "duplicados_eliminados": 35,
+  "registros_finales": 29965,
+  "faltantes": {
+    "EDUCATION": 345,
+    "MARRIAGE": 54
+  },
+  "modas_imputacion": {
+    "SEX": "Femenino",
+    "EDUCATION": "Universidad",
+    "MARRIAGE": "Soltero"
+  },
+  "n_train": 23972,
+  "n_test": 5993,
+  "n_features": 35,
+  "features": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "AVG_BILL",
+    "UTIL_RATIO",
+    "AVG_PAY_AMT",
+    "PAY_RATIO",
+    "MAX_DELAY",
+    "N_DELAYS",
+    "SEX_Femenino",
+    "SEX_Masculino",
+    "EDUCATION_Otros",
+    "EDUCATION_Posgrado",
+    "EDUCATION_Secundaria",
+    "EDUCATION_Universidad",
+    "MARRIAGE_Casado",
+    "MARRIAGE_Otros",
+    "MARRIAGE_Soltero"
+  ],
+  "variables_derivadas": [
+    "AVG_BILL",
+    "UTIL_RATIO",
+    "AVG_PAY_AMT",
+    "PAY_RATIO",
+    "MAX_DELAY",
+    "N_DELAYS"
+  ]
+}
