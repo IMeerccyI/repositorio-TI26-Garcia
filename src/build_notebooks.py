@@ -40,8 +40,13 @@ def parse(text: str):
 
 
 def main():
+    """Sin argumentos construye todos; con argumentos (p. ej. `03 05`) solo los que empiezan con ese prefijo."""
+    import sys
     OUT.mkdir(exist_ok=True)
+    wanted = sys.argv[1:]
     for src in sorted(SRC.glob("*.py")):
+        if wanted and not src.stem.startswith(tuple(wanted)):
+            continue
         nb = nbf.v4.new_notebook()
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         nb.cells = parse(src.read_text(encoding="utf-8"))
