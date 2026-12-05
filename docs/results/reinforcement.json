@@ -1,0 +1,366 @@
+{
+  "env_config": {
+    "episode_len": 200,
+    "initial_capital": 10.0,
+    "margin": 0.12,
+    "lgd": 0.6,
+    "reject_good_cost": 0.02,
+    "review_cost": 0.05,
+    "review_accuracy": 0.9,
+    "review_capacity": 0.25,
+    "bankrupt_penalty": 5.0,
+    "exposure_unit": 100000
+  },
+  "dqn_config": {
+    "gamma": 0.95,
+    "lr": 0.0005,
+    "batch_size": 128,
+    "buffer_size": 50000,
+    "warmup": 2000,
+    "target_update": 1000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_steps": 60000,
+    "hidden": 128,
+    "train_every": 2
+  },
+  "episodios": 500,
+  "pasos": 99850,
+  "p_star": 0.16666666666666666,
+  "resultados_prueba": {
+    "Aprobar todo": {
+      "recompensa_media": -4.15026,
+      "recompensa_std": 7.991240089773301,
+      "tasa_quiebra": 0.255,
+      "pct_aprobar": 1.0,
+      "pct_rechazar": 0.0,
+      "pct_revisar": 0.0,
+      "tasa_aprobacion_final": 1.0,
+      "tasa_incumplimiento_aprobados": 0.2250229274935386,
+      "malos_detectados": 0.0,
+      "buenos_rechazados": 0.0
+    },
+    "Rechazar todo": {
+      "recompensa_media": -5.534729999999993,
+      "recompensa_std": 0.37464031697082445,
+      "tasa_quiebra": 0.0,
+      "pct_aprobar": 0.0,
+      "pct_rechazar": 1.0,
+      "pct_revisar": 0.0,
+      "tasa_aprobacion_final": 0.0,
+      "tasa_incumplimiento_aprobados": NaN,
+      "malos_detectados": 1.0,
+      "buenos_rechazados": 1.0
+    },
+    "Azar": {
+      "recompensa_media": 0.30404000000000203,
+      "recompensa_std": 5.137073248300047,
+      "tasa_quiebra": 0.025,
+      "pct_aprobar": 0.3360084530428438,
+      "pct_rechazar": 0.3323102467986616,
+      "pct_revisar": 0.33168130015849456,
+      "tasa_aprobacion_final": 0.5163400337115399,
+      "tasa_incumplimiento_aprobados": 0.15289417267589164,
+      "malos_detectados": 0.6442983450464748,
+      "buenos_rechazados": 0.4378374882788502
+    },
+    "Árbol + umbral p*": {
+      "recompensa_media": 9.310920000000003,
+      "recompensa_std": 4.616006420446141,
+      "tasa_quiebra": 0.0,
+      "pct_aprobar": 0.526475,
+      "pct_rechazar": 0.473525,
+      "pct_revisar": 0.0,
+      "tasa_aprobacion_final": 0.526475,
+      "tasa_incumplimiento_aprobados": 0.1065577662757016,
+      "malos_detectados": 0.7496932515337423,
+      "buenos_rechazados": 0.3937489930723377
+    },
+    "Árbol + revisión": {
+      "recompensa_media": 10.054850000000007,
+      "recompensa_std": 4.292062816117676,
+      "tasa_quiebra": 0.0,
+      "pct_aprobar": 0.2722,
+      "pct_rechazar": 0.4778,
+      "pct_revisar": 0.25,
+      "tasa_aprobacion_final": 0.45925,
+      "tasa_incumplimiento_aprobados": 0.05732172019597169,
+      "malos_detectados": 0.8805580762250453,
+      "buenos_rechazados": 0.44468317085684966
+    },
+    "Oráculo (cota superior)": {
+      "recompensa_media": 33.20837999999999,
+      "recompensa_std": 2.2478419018249514,
+      "tasa_quiebra": 0.0,
+      "pct_aprobar": 0.775875,
+      "pct_rechazar": 0.224125,
+      "pct_revisar": 0.0,
+      "tasa_aprobacion_final": 0.775875,
+      "tasa_incumplimiento_aprobados": 0.0,
+      "malos_detectados": 1.0,
+      "buenos_rechazados": 0.0
+    },
+    "DQN (agente)": {
+      "recompensa_media": 11.14286,
+      "recompensa_std": 5.77471855075206,
+      "tasa_quiebra": 0.0,
+      "pct_aprobar": 0.440625,
+      "pct_rechazar": 0.299925,
+      "pct_revisar": 0.25945,
+      "tasa_aprobacion_final": 0.6251,
+      "tasa_incumplimiento_aprobados": 0.10154375299952008,
+      "malos_detectados": 0.7143982002249719,
+      "buenos_rechazados": 0.2778849244615879
+    }
+  },
+  "evaluaciones_greedy": [
+    {
+      "episodio": 25,
+      "recompensa": 10.8583,
+      "aprobar": 0.474,
+      "rechazar": 0.2023,
+      "revisar": 0.3237,
+      "default_aprobados": 0.1015
+    },
+    {
+      "episodio": 50,
+      "recompensa": 9.5575,
+      "aprobar": 0.5842,
+      "rechazar": 0.189,
+      "revisar": 0.2268,
+      "default_aprobados": 0.1367
+    },
+    {
+      "episodio": 75,
+      "recompensa": 11.9522,
+      "aprobar": 0.5158,
+      "rechazar": 0.2045,
+      "revisar": 0.2797,
+      "default_aprobados": 0.1202
+    },
+    {
+      "episodio": 100,
+      "recompensa": 8.6674,
+      "aprobar": 0.4937,
+      "rechazar": 0.202,
+      "revisar": 0.3043,
+      "default_aprobados": 0.1377
+    },
+    {
+      "episodio": 125,
+      "recompensa": 13.8997,
+      "aprobar": 0.4638,
+      "rechazar": 0.2718,
+      "revisar": 0.2643,
+      "default_aprobados": 0.0953
+    },
+    {
+      "episodio": 150,
+      "recompensa": 9.8193,
+      "aprobar": 0.3568,
+      "rechazar": 0.3755,
+      "revisar": 0.2677,
+      "default_aprobados": 0.1019
+    },
+    {
+      "episodio": 175,
+      "recompensa": 10.0981,
+      "aprobar": 0.3627,
+      "rechazar": 0.314,
+      "revisar": 0.3233,
+      "default_aprobados": 0.0927
+    },
+    {
+      "episodio": 200,
+      "recompensa": 8.7113,
+      "aprobar": 0.435,
+      "rechazar": 0.2707,
+      "revisar": 0.2943,
+      "default_aprobados": 0.1119
+    },
+    {
+      "episodio": 225,
+      "recompensa": 6.9667,
+      "aprobar": 0.3197,
+      "rechazar": 0.2517,
+      "revisar": 0.4287,
+      "default_aprobados": 0.1075
+    },
+    {
+      "episodio": 250,
+      "recompensa": 10.4401,
+      "aprobar": 0.4727,
+      "rechazar": 0.2728,
+      "revisar": 0.2545,
+      "default_aprobados": 0.1149
+    },
+    {
+      "episodio": 275,
+      "recompensa": 10.6049,
+      "aprobar": 0.4187,
+      "rechazar": 0.2897,
+      "revisar": 0.2917,
+      "default_aprobados": 0.1013
+    },
+    {
+      "episodio": 300,
+      "recompensa": 10.0058,
+      "aprobar": 0.4522,
+      "rechazar": 0.2352,
+      "revisar": 0.3126,
+      "default_aprobados": 0.1098
+    },
+    {
+      "episodio": 325,
+      "recompensa": 13.1305,
+      "aprobar": 0.426,
+      "rechazar": 0.3195,
+      "revisar": 0.2545,
+      "default_aprobados": 0.0962
+    },
+    {
+      "episodio": 350,
+      "recompensa": 12.5371,
+      "aprobar": 0.4803,
+      "rechazar": 0.2905,
+      "revisar": 0.2292,
+      "default_aprobados": 0.1061
+    },
+    {
+      "episodio": 375,
+      "recompensa": 13.829,
+      "aprobar": 0.4258,
+      "rechazar": 0.3315,
+      "revisar": 0.2427,
+      "default_aprobados": 0.0948
+    },
+    {
+      "episodio": 400,
+      "recompensa": 11.701,
+      "aprobar": 0.3548,
+      "rechazar": 0.3657,
+      "revisar": 0.2795,
+      "default_aprobados": 0.0888
+    },
+    {
+      "episodio": 425,
+      "recompensa": 9.8734,
+      "aprobar": 0.4097,
+      "rechazar": 0.2883,
+      "revisar": 0.302,
+      "default_aprobados": 0.1038
+    },
+    {
+      "episodio": 450,
+      "recompensa": 10.6714,
+      "aprobar": 0.3765,
+      "rechazar": 0.345,
+      "revisar": 0.2785,
+      "default_aprobados": 0.0892
+    },
+    {
+      "episodio": 475,
+      "recompensa": 11.7841,
+      "aprobar": 0.4185,
+      "rechazar": 0.334,
+      "revisar": 0.2475,
+      "default_aprobados": 0.0909
+    },
+    {
+      "episodio": 500,
+      "recompensa": 12.1886,
+      "aprobar": 0.4352,
+      "rechazar": 0.3058,
+      "revisar": 0.259,
+      "default_aprobados": 0.0959
+    }
+  ],
+  "recompensa_entrenamiento_inicial_25": 1.0457600000000018,
+  "recompensa_entrenamiento_final_25": 17.255919999999996,
+  "accion_por_riesgo": {
+    "< 10 %": {
+      "Aprobar": 0.6089,
+      "Rechazar": 0.0506,
+      "Revisar": 0.3405
+    },
+    "10–17 %": {
+      "Aprobar": 0.4997,
+      "Rechazar": 0.1067,
+      "Revisar": 0.3936
+    },
+    "17–30 %": {
+      "Aprobar": 0.3204,
+      "Rechazar": 0.3579,
+      "Revisar": 0.3217
+    },
+    "30–45 %": {
+      "Aprobar": 0.2261,
+      "Rechazar": 0.417,
+      "Revisar": 0.3569
+    },
+    "45–60 %": {
+      "Aprobar": 0.1437,
+      "Rechazar": 0.6707,
+      "Revisar": 0.1856
+    },
+    "> 60 %": {
+      "Aprobar": 0.0756,
+      "Rechazar": 0.6739,
+      "Revisar": 0.2505
+    }
+  },
+  "accion_por_perfil": {
+    "Inactivos": {
+      "Aprobar": 0.3007,
+      "Rechazar": 0.2876,
+      "Revisar": 0.4118
+    },
+    "Morosos endeudados": {
+      "Aprobar": 0.0841,
+      "Rechazar": 0.6869,
+      "Revisar": 0.229
+    },
+    "Revolventes (pago mínimo)": {
+      "Aprobar": 0.4573,
+      "Rechazar": 0.2493,
+      "Revisar": 0.2934
+    },
+    "Totaleros (pagan todo)": {
+      "Aprobar": 0.4512,
+      "Rechazar": 0.1263,
+      "Revisar": 0.4225
+    }
+  },
+  "default_por_accion": {
+    "Aprobar": 0.1417,
+    "Rechazar": 0.3722,
+    "Revisar": 0.202
+  },
+  "sensibilidad_capital": {
+    "0.2": {
+      "Aprobar": 0.4138,
+      "Rechazar": 0.2059,
+      "Revisar": 0.3803
+    },
+    "0.5": {
+      "Aprobar": 0.4106,
+      "Rechazar": 0.2223,
+      "Revisar": 0.3671
+    },
+    "1.0": {
+      "Aprobar": 0.4073,
+      "Rechazar": 0.2573,
+      "Revisar": 0.3354
+    },
+    "1.5": {
+      "Aprobar": 0.3936,
+      "Rechazar": 0.2773,
+      "Revisar": 0.3291
+    },
+    "2.0": {
+      "Aprobar": 0.3911,
+      "Rechazar": 0.2743,
+      "Revisar": 0.3346
+    }
+  }
+}
