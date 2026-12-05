@@ -69,14 +69,14 @@ x = np.arange(len(prof))
 w = 0.38
 axes[0].bar(x - w / 2, prof.default_real, w, color=C_BAD, label="Incumplimiento real")
 axes[0].bar(x + w / 2, prof.proba_media_arbol, w, color=C_GOOD, label="Probabilidad media del árbol")
-axes[0].set_xticks(x, prof.index, rotation=12)
+axes[0].set_xticks(x, [n.replace(" (", "\n(") for n in prof.index])
 axes[0].set_title("Perfil GMM vs. riesgo (real y estimado por el árbol)"); axes[0].legend()
 bottom = np.zeros(len(prof))
 for a, col in zip(["dqn_aprueba", "dqn_rechaza", "dqn_revisa"], ACTIONS):
     axes[1].bar(x, prof[a], bottom=bottom, color=ACTION_COLORS[col], label=col)
     bottom += prof[a].values
-axes[1].set_xticks(x, prof.index, rotation=12)
-axes[1].set_title("Decisión del agente DQN por perfil GMM"); axes[1].legend(fontsize=8)
+axes[1].set_xticks(x, [n.replace(" (", "\n(") for n in prof.index])
+axes[1].set_title("Decisión del agente DQN por perfil GMM"); axes[1].legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.0, 1.0))
 save_fig(fig, "06_integracion")
 plt.show()
 

@@ -64,4 +64,39 @@ jupyter nbconvert --to notebook --execute --inplace 01_EDA.ipynb 02_preprocessin
 Los notebooks deben ejecutarse en orden: cada uno lee lo que produce el anterior en `data/processed/`. Todas las
 semillas están fijadas (`SEED = 42`). El entrenamiento del DQN tarda unos minutos en CPU.
 
-<!-- RESULTADOS -->
+## Resultados principales
+
+**Árbol de decisión** (`entropy`, profundidad 6, `min_samples_leaf=200`)
+
+| Métrica (prueba) | Umbral 0,5 | Umbral ajustado (0,29) |
+|---|---|---|
+| ROC-AUC | 0,758 | 0,758 |
+| Precision | 0,630 | 0,515 |
+| Recall | 0,379 | 0,529 |
+| F1 | 0,473 | 0,522 |
+
+El árbol sin restricciones (profundidad 40) sobreajusta: ROC-AUC 0,618.
+
+**GMM** (K = 4, covarianza `full`, `reg_covar = 0,05`): cuatro perfiles financieros descubiertos sin usar la etiqueta.
+
+| Perfil | % clientes | Incumplimiento real |
+|---|---|---|
+| Totaleros (pagan todo) | 32,7 % | 15,4 % |
+| Revolventes (pago mínimo) | 51,6 % | 17,4 % |
+| Inactivos | 5,1 % | 31,9 % |
+| Morosos endeudados | 10,6 % | 61,2 % |
+
+**DQN** — utilidad media por jornada en 200 jornadas de prueba (clientes nunca vistos):
+
+| Política | Utilidad | Default de aprobados |
+|---|---|---|
+| Oráculo (cota superior) | 33,21 | 0,0 % |
+| DQN (agente) | 11,14 | 10,2 % |
+| Árbol + revisión | 10,05 | 5,7 % |
+| Árbol + umbral p* | 9,31 | 10,7 % |
+| Azar | 0,30 | 15,3 % |
+| Aprobar todo | -4,15 | 22,5 % |
+| Rechazar todo | -5,53 | — |
+
+El análisis completo está en `docs/informe_final.pdf` y la presentación en `docs/presentacion.pdf`.
+
