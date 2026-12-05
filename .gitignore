@@ -5,3 +5,4 @@ __pycache__/
 *.pt
 docs/*.docx~
 .~lock*
+docs/*.pptx
